@@ -1,0 +1,1251 @@
+[
+  {
+    "fen": "r7/5p1p/ppn1k3/2p5/1PK5/2B2PP1/8/1q6 b - - 0 37",
+    "line": [
+      "Na5+",
+      "bxa5",
+      "Qb5#"
+    ],
+    "miss": "b5+",
+    "reply": [
+      "Kxc5",
+      "Kd7",
+      "g4"
+    ],
+    "tip": "The knight check draws the b-pawn onto a5. That clears b4 so the queen can reach b5 with mate."
+  },
+  {
+    "fen": "2k3r1/ppp4p/5p2/8/3N4/4QK2/q5PP/8 b - - 3 26",
+    "line": [
+      "Qxg2+",
+      "Kf4",
+      "Qg4#"
+    ],
+    "miss": "Qd5+",
+    "reply": [
+      "Qe4",
+      "Qxe4+",
+      "Kxe4"
+    ],
+    "tip": "The rook on g8 supports the queen on g2. Follow the king to the fourth rank, where the rook also protects g4."
+  },
+  {
+    "fen": "rnbq1r2/pp2k1p1/2p4p/3pN2Q/3PnB2/2P5/P4PPP/R3KB1R w KQ - 2 14",
+    "line": [
+      "Ng6+",
+      "Kf7",
+      "Nxf8+"
+    ],
+    "miss": "Qg6",
+    "reply": [
+      "Rxf4",
+      "Qxg7+"
+    ],
+    "tip": "The knight gives check before taking the rook. Moving the knight again opens the queen’s line, so the capture also gives check."
+  },
+  {
+    "fen": "2krr3/ppp2ppp/8/4P3/1q6/4QN2/PP2K1PP/R2R4 b - - 4 18",
+    "line": [
+      "Qxb2+",
+      "Kf1",
+      "Rxd1+"
+    ],
+    "miss": "Qb5+",
+    "reply": [
+      "Kf2",
+      "Qxb2+",
+      "Kg3"
+    ],
+    "tip": "The pawn on b2 comes with check. Use the forced king move to take the rook on d1 with another check."
+  },
+  {
+    "fen": "4rr2/2Bk2pp/p7/2b5/Pp3N2/1BP2nP1/1P5P/R4K2 b - - 0 25",
+    "line": [
+      "Nd2+",
+      "Kg2",
+      "Nxb3"
+    ],
+    "miss": "Kxc7",
+    "reply": [
+      "Kg2",
+      "Nd2",
+      "cxb4"
+    ],
+    "tip": "Check the king with the knight first. The bishop on b3 is the second target."
+  },
+  {
+    "fen": "4r3/6pp/p7/k7/P1R2N2/1B3KP1/1P2r2P/8 b - - 0 32",
+    "line": [
+      "R2e3+",
+      "Kg4",
+      "Rxb3"
+    ],
+    "miss": "g5",
+    "reply": [
+      "Nxe2",
+      "h5",
+      "Re4"
+    ],
+    "tip": "Two rooks can reach e3. Choose the one that can swing across the third rank to take the bishop after the king moves."
+  },
+  {
+    "fen": "r2k3r/ppp5/2np4/8/5P2/7q/PPPP3P/RNB1R1KQ b - - 0 18",
+    "line": [
+      "Rg8+",
+      "Kf2",
+      "Qh4+"
+    ],
+    "miss": "Nd4",
+    "reply": [
+      "Re4",
+      "Rg8+"
+    ],
+    "tip": "Switch the attack from the g-file to a queen check on the diagonal. Track the king’s new square after each check."
+  },
+  {
+    "fen": "2q4k/6p1/5p2/Q6p/3P3P/8/1P2K1P1/2r5 w - - 0 38",
+    "line": [
+      "Qxh5+",
+      "Kg8",
+      "Qd5+"
+    ],
+    "miss": "Kf3",
+    "reply": [
+      "Qg4+",
+      "Ke3",
+      "Qg3+"
+    ],
+    "tip": "Taking the h-pawn forces the king to move. From d5 the queen checks along the diagonal to g8."
+  },
+  {
+    "fen": "8/pp5R/8/8/6r1/1p4k1/r7/7K w - - 0 42",
+    "line": [
+      "Rh3+",
+      "Kf4",
+      "Rf3+"
+    ],
+    "miss": "Rxb7",
+    "reply": [
+      "Ra1#"
+    ],
+    "tip": "The rook can change files with tempo. Picture where the king will stand after the first check before choosing the second."
+  },
+  {
+    "fen": "4Q3/6pk/1r3p2/2q4p/7P/8/KP4P1/8 b - - 3 48",
+    "line": [
+      "Qd5+",
+      "Kb1",
+      "Qd1+"
+    ],
+    "miss": "Qa5+",
+    "reply": [
+      "Kb1",
+      "Qf5+",
+      "Kc1"
+    ],
+    "tip": "Use the first check to drive the king to b1. The queen can then switch from a diagonal to the first rank."
+  },
+  {
+    "fen": "3q1rk1/p5p1/1p3n1p/3p4/2rQp3/2N5/PPP2PPP/3RR1K1 w - - 4 19",
+    "line": [
+      "Qxc4",
+      "dxc4",
+      "Rxd8"
+    ],
+    "miss": "Qd2",
+    "reply": [
+      "Qd6",
+      "h3",
+      "Qc5"
+    ],
+    "tip": "The pawn taking your queen clears the d-file. Your rook can now take their queen, leaving you ahead a rook in the exchange."
+  },
+  {
+    "fen": "rnbqr1k1/1pp2pp1/5n1p/p1b5/P3p3/1P2P1P1/1BP1NPBP/RN1Q1RK1 w - - 0 11",
+    "line": [
+      "Qxd8",
+      "Rxd8",
+      "Bxf6"
+    ],
+    "miss": "Nbc3",
+    "reply": [
+      "Qe7",
+      "Nd5"
+    ],
+    "tip": "Trade queens before taking the knight. After the rook recaptures on d8, the bishop can collect f6."
+  },
+  {
+    "fen": "6qr/4k3/1Qn2bp1/3Rp1Np/2PpPp2/3n1P2/6PP/1N4K1 w - - 4 29",
+    "line": [
+      "Qxc6",
+      "Qxd5",
+      "exd5"
+    ],
+    "miss": "Qc7+",
+    "reply": [
+      "Kf8",
+      "h4"
+    ],
+    "tip": "Compare the value of the two targets. When the queen grabs your rook, your pawn can take the queen."
+  },
+  {
+    "fen": "Q1bq1rk1/2p4p/p3p1p1/3n1p2/1nB5/1P6/1BPP1PPP/1K1R2NR w - - 2 18",
+    "line": [
+      "Bxd5",
+      "Qxd5",
+      "Qxd5"
+    ],
+    "miss": "Qa7",
+    "reply": [
+      "Nb6",
+      "Nf3"
+    ],
+    "tip": "The bishop takes the knight to draw the opposing queen onto d5. Your own queen has the final capture."
+  },
+  {
+    "fen": "6k1/1b1q2pp/3Ppr2/2P5/p5Q1/P1N5/5PPP/R3R1K1 b - - 3 24",
+    "line": [
+      "Rg6",
+      "Qxg6",
+      "hxg6"
+    ],
+    "miss": "Qc6",
+    "reply": [
+      "Ne4",
+      "Rg6",
+      "Qxg6"
+    ],
+    "tip": "The rook is bait. Your h-pawn controls g6, so accepting the rook costs the opponent a queen."
+  },
+  {
+    "fen": "r1b2rk1/pppp1p2/2n2q1p/6p1/3NP3/P7/1P3PPP/R1BQKB1R b KQ - 0 11",
+    "line": [
+      "Qxd4",
+      "Qxd4",
+      "Nxd4"
+    ],
+    "miss": "Nxd4",
+    "reply": [
+      "Be3",
+      "c5"
+    ],
+    "tip": "Taking the knight works because your own knight guards d4. Count the material after both queens disappear."
+  },
+  {
+    "fen": "r2qr1k1/ppp2pbp/2n3p1/1N1p1bN1/3PnB2/PB6/1PP2PPP/R2Q1RK1 b - - 4 13",
+    "line": [
+      "Nxg5",
+      "Bxg5",
+      "Qxg5"
+    ],
+    "miss": "Rc8",
+    "reply": [
+      "Nxe4",
+      "Rxe4"
+    ],
+    "tip": "The knight capture invites a bishop recapture. Your queen is the last attacker on g5."
+  },
+  {
+    "fen": "2k1rb1r/2p3pp/p2q4/3N4/Pp3Bb1/1B3nP1/1PP4P/R2QR1K1 w - - 0 19",
+    "line": [
+      "Qxf3",
+      "Rxe1+",
+      "Rxe1"
+    ],
+    "miss": "Kf2",
+    "reply": [
+      "Qc5+",
+      "Re3"
+    ],
+    "tip": "Take the knight first. Keep track of which rook can recapture on e1 when your opponent gives check."
+  },
+  {
+    "fen": "r1k2b1r/pRB1pppp/5n2/8/Q2np3/3q4/PP1N1PPP/4K1NR w K - 4 13",
+    "line": [
+      "Rxa7",
+      "Rxa7",
+      "Qxa7"
+    ],
+    "miss": "Rb8+",
+    "reply": [
+      "Rxb8",
+      "Bxb8",
+      "Kxb8"
+    ],
+    "tip": "The queen backs up the rook on a7. Exchanging the rooks leaves the queen on the target square and wins the pawn."
+  },
+  {
+    "fen": "2kr2nr/ppp2pp1/q7/3P3p/3P4/b1P3P1/PP3P2/R1B2QK1 w - - 0 18",
+    "line": [
+      "Qxa6",
+      "bxa6",
+      "bxa3"
+    ],
+    "miss": "Qh3+",
+    "reply": [
+      "Kb8",
+      "bxa3",
+      "Qg6"
+    ],
+    "tip": "The queen trade comes first. After the pawn recaptures on a6, your b-pawn can take the bishop on a3."
+  },
+  {
+    "fen": "rnb1kbnr/ppp1pppp/2q5/8/8/2N3P1/PPPPBP1P/R1BQK1NR w KQkq - 1 6",
+    "line": [
+      "Bb5",
+      "Bd7",
+      "Bxc6"
+    ],
+    "miss": "Nf3",
+    "reply": [
+      "Qb6",
+      "a4",
+      "a5"
+    ],
+    "tip": "The bishop moves to b5 with a threat along the diagonal. When the opponent plays Bd7, the queen on c6 is still available."
+  },
+  {
+    "fen": "rnb2rk1/pp3p1p/4p1p1/q2p4/3P1B2/P1nBPN2/2Q2PPP/R3K2R w KQ - 0 13",
+    "line": [
+      "Bd6",
+      "Nc6",
+      "Bxf8"
+    ],
+    "miss": "O-O",
+    "reply": [
+      "Bd7",
+      "Rfc1"
+    ],
+    "tip": "Look beyond the bishop’s destination. From d6 the bishop attacks f8, where it can take the rook."
+  },
+  {
+    "fen": "8/N2k2p1/1p2p3/8/3pn1b1/1P6/P5R1/5K2 b - - 0 32",
+    "line": [
+      "Bh3",
+      "Kg1",
+      "Bxg2"
+    ],
+    "miss": "d3",
+    "reply": [
+      "Rxg4",
+      "d2",
+      "Rxg7+"
+    ],
+    "tip": "The bishop on h3 targets g2. Once the king steps away, collect the rook."
+  },
+  {
+    "fen": "2kr1r2/2p3B1/p1n1q3/P1b5/1p2p2P/1P6/R1PP1P1R/3QK1N1 b - - 0 25",
+    "line": [
+      "Qg6",
+      "Nh3",
+      "Qxg7"
+    ],
+    "miss": "Bxf2+",
+    "reply": [
+      "Rxf2",
+      "Rxf2",
+      "Kxf2"
+    ],
+    "tip": "Get the queen close to the target. After the knight moves, take the bishop on g7."
+  },
+  {
+    "fen": "r2r2k1/pQ1b3p/2p1p1p1/q4p2/P2PpB2/4P3/5PPP/R1R3K1 b - - 0 20",
+    "line": [
+      "Qb6",
+      "Rab1",
+      "Qxb7"
+    ],
+    "miss": "h5",
+    "reply": [
+      "Bc7",
+      "Qd2",
+      "Bxd8"
+    ],
+    "tip": "From b6 the queen attacks b7. The opponent’s rook move leaves the queen on b7 available."
+  },
+  {
+    "fen": "r1bq1rk1/pp2bppp/3p4/1NpQ4/5B2/8/PPP1P1PP/2KR1B1n w - - 0 13",
+    "line": [
+      "Qf3",
+      "Bg4",
+      "Qxg4"
+    ],
+    "miss": "e3",
+    "reply": [
+      "Nf2",
+      "Qf3",
+      "Nxd1"
+    ],
+    "tip": "After the queen moves to f3, check whether the attacking bishop can simply be taken. An attack on your queen can be answered by a capture."
+  },
+  {
+    "fen": "r3k1nr/ppp3pp/3pb3/8/5B2/2NB4/PPP2KPP/4R3 b kq - 3 16",
+    "line": [
+      "Kd7",
+      "Bxd6",
+      "Kxd6"
+    ],
+    "miss": "Ke7",
+    "reply": [
+      "Bf5",
+      "Nf6",
+      "Rxe6+"
+    ],
+    "tip": "Bring the king close enough to recapture on d6. The opponent picks up a pawn but loses a bishop."
+  },
+  {
+    "fen": "4r3/p1pp1Q2/b1q3p1/b1n1P3/5PNk/P6P/6P1/R4RK1 w - - 1 31",
+    "line": [
+      "Kh2",
+      "Qxg2+",
+      "Kxg2"
+    ],
+    "miss": "Qh7+",
+    "reply": [
+      "Kg3",
+      "Rf3+"
+    ],
+    "tip": "The king on h2 protects g2. The queen’s check there loses the queen to the king."
+  },
+  {
+    "fen": "5kq1/7r/2Q2bp1/1N1Pp2p/3pPp2/5P2/6PP/6K1 w - - 1 35",
+    "line": [
+      "Qxf6+",
+      "Qf7",
+      "Qxe5"
+    ],
+    "miss": "Nd6",
+    "reply": [
+      "d3",
+      "Kf1",
+      "Bd8"
+    ],
+    "tip": "The first capture comes with check. When the queen blocks on f7, take the pawn on e5."
+  },
+  {
+    "fen": "r2qkr2/pp4Q1/2N4B/3pnb2/3P4/2P5/P5PP/2K1RB1n w - - 1 20",
+    "line": [
+      "Rxe5+",
+      "Be6",
+      "Rxe6+"
+    ],
+    "miss": "Nxd8",
+    "reply": [
+      "Be4",
+      "Qxf8+",
+      "Kd7"
+    ],
+    "tip": "The rook captures with check twice. A piece blocking a check can itself become the next target."
+  },
+  {
+    "fen": "rnb1r1k1/pppp1ppp/2q5/b1B1P3/3P4/PB3N1P/5PP1/R2Q1RK1 w - - 5 20",
+    "line": [
+      "Ng5",
+      "d5",
+      "exd6"
+    ],
+    "miss": "Qc2",
+    "reply": [
+      "Qh6",
+      "h4"
+    ],
+    "tip": "After the two-square pawn push, the pawn on e5 can take en passant. The chance lasts just one move."
+  },
+  {
+    "fen": "r1bq2k1/pp4p1/2n1prnp/2P2p2/3P4/PBP1BNQ1/5PPP/R3K2R b KQ - 0 20",
+    "line": [
+      "f4",
+      "Qg4",
+      "fxe3"
+    ],
+    "miss": "b5",
+    "reply": [
+      "Bf4",
+      "Qa5"
+    ],
+    "tip": "The f-pawn advances with a threat. When the queen moves, the bishop on e3 is a target for the pawn."
+  },
+  {
+    "fen": "5rk1/5r1p/p1nqbBp1/8/2p1p1P1/PPQ4P/3PNPB1/R3K2R w KQ - 3 22",
+    "line": [
+      "g5",
+      "Rxf6",
+      "gxf6"
+    ],
+    "miss": "Bxe4",
+    "reply": [
+      "Rxf6",
+      "O-O"
+    ],
+    "tip": "Compare the captures on f6. The g-pawn can take the rook that just took your bishop."
+  },
+  {
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4PP2/2N5/PPPP2PP/R1BQKBNR w KQkq - 1 4",
+    "line": [
+      "fxe5",
+      "Nxe5",
+      "d4"
+    ],
+    "miss": "Bc4",
+    "reply": [
+      "Nxe4",
+      "Nf3"
+    ],
+    "tip": "After the knight takes on e5, a central pawn advance attacks it. Use the tempo to claim space."
+  },
+  {
+    "fen": "r1bqkb1r/pppp1p2/2n2n1p/4p1P1/2B1P3/3P1N2/PPP2PP1/RNBQK2R b KQkq - 0 6",
+    "line": [
+      "d5",
+      "exd5",
+      "Nxd5"
+    ],
+    "miss": "Ng4",
+    "reply": [
+      "gxh6",
+      "Bxh6",
+      "Nc3"
+    ],
+    "tip": "The pawn break draws the opposing pawn onto d5, giving the knight a central square with a capture."
+  },
+  {
+    "fen": "rnb1k2r/ppp2ppp/3p2q1/2b5/2B1n3/5N2/PPPP1PPP/RNBQR1K1 w kq - 0 8",
+    "line": [
+      "d4",
+      "Bb4",
+      "c3"
+    ],
+    "miss": "g3",
+    "reply": [
+      "Bxf2+",
+      "Kg2",
+      "Bxe1"
+    ],
+    "tip": "The c-pawn advance attacks the bishop on b4 while supporting the pawn on d4."
+  },
+  {
+    "fen": "r3k2r/pppbq1pp/2n1p3/2b1P3/4Q3/P4N2/1PP2PPP/RNBR2K1 w kq - 1 13",
+    "line": [
+      "b4",
+      "Bb6",
+      "c4"
+    ],
+    "miss": "Bg5",
+    "reply": [
+      "Qf7",
+      "Nc3"
+    ],
+    "tip": "Use two pawns in sequence. The b-pawn pushes the bishop back and the c-pawn gains more space."
+  },
+  {
+    "fen": "r2qk2r/ppp3pp/2nb1n2/3pp3/3P4/2N2N1P/PPP2PP1/R1BQR1K1 b kq - 0 10",
+    "line": [
+      "e4",
+      "Nxd5",
+      "Nxd5"
+    ],
+    "miss": "O-O",
+    "reply": [
+      "dxe5",
+      "d4",
+      "Nb5"
+    ],
+    "tip": "After the central push, the knight on d5 can be taken by your own knight. Recheck the defenders before advancing."
+  },
+  {
+    "fen": "rnb2rk1/3q2pp/3Pp3/ppP5/1P4Q1/1B6/P1P2PPP/RN2K2R w KQ - 0 14",
+    "line": [
+      "c3",
+      "Qf7",
+      "O-O"
+    ],
+    "miss": "a3",
+    "reply": [
+      "axb4",
+      "O-O",
+      "Qc6"
+    ],
+    "tip": "Prepare your center with c3, then use the pause after the queen moves to castle."
+  },
+  {
+    "fen": "2krr3/2pq2p1/p1n2p2/Ppbb3p/R3p2P/1PB3P1/2PPBP1R/3QK1N1 w - b6 0 19",
+    "line": [
+      "axb6",
+      "cxb6",
+      "Bxa6+"
+    ],
+    "miss": "Ra2",
+    "reply": [
+      "Kb8",
+      "Bxh5",
+      "Rg8"
+    ],
+    "tip": "The pawn exchange pulls the c-pawn onto b6. The bishop then takes on a6 with check."
+  },
+  {
+    "fen": "2r1r1k1/1ppb1p1p/p5p1/3Nq3/3n2P1/PB3P2/1PPQ3P/4RRK1 b - - 2 21",
+    "line": [
+      "Nxf3+",
+      "Rxf3",
+      "Qxe1+",
+      "Qxe1",
+      "Rxe1+"
+    ],
+    "miss": "Qxd5",
+    "reply": [
+      "Bxd5",
+      "Be6",
+      "Qxd4"
+    ],
+    "tip": "The knight check draws the rook off the first rank. Sacrifice the queen on e1 knowing the rook behind it will recapture with check."
+  },
+  {
+    "fen": "rnbqk2r/pp4pp/2p5/3pN3/3Pn3/2P5/P2B1PPP/R2QKB1R w KQkq - 1 11",
+    "line": [
+      "Qh5+",
+      "g6",
+      "Nxg6",
+      "hxg6",
+      "Qxh8+"
+    ],
+    "miss": "Qf3",
+    "reply": [
+      "Qf6",
+      "Qxf6"
+    ],
+    "tip": "The queen check provokes g6. Offering the knight there draws the h-pawn away and opens a route to the rook on h8."
+  },
+  {
+    "fen": "1n4k1/4rp2/p1p4p/1p1r1Rb1/1P1p2P1/2P5/P6P/3RQ1K1 w - - 0 25",
+    "line": [
+      "Rxg5+",
+      "Kf8",
+      "Rg8+",
+      "Kxg8",
+      "Qxe7"
+    ],
+    "miss": "Qxe7",
+    "reply": [
+      "Bxe7",
+      "Rxd5",
+      "cxd5"
+    ],
+    "tip": "The rook takes a bishop with check, then gives itself up on g8. The queen can now collect the e7 rook. Count both captures before judging the sacrifice."
+  },
+  {
+    "fen": "7k/pp1R3p/2p3p1/8/5rQK/7P/PPP3q1/8 b - - 17 32",
+    "line": [
+      "Qf2+",
+      "Kg5",
+      "Rf5+",
+      "Qxf5",
+      "Qxf5+"
+    ],
+    "miss": "Rxg4+",
+    "reply": [
+      "hxg4",
+      "h5",
+      "Rd4"
+    ],
+    "tip": "The queen check drives the king to g5. A rook check on f5 forces the queen into the line where your queen can take it."
+  },
+  {
+    "fen": "r2qkr2/pp1n2Q1/2p4B/3pNb2/3Pn3/2P5/P4PPP/R3KB1R w KQ - 1 17",
+    "line": [
+      "Nxd7",
+      "Rf7",
+      "Qg8+",
+      "Ke7",
+      "Qxd8+"
+    ],
+    "miss": "O-O-O",
+    "reply": [
+      "Qa5",
+      "Bd3"
+    ],
+    "tip": "After the rook moves to f7, the check on g8 displaces the king and exposes the queen on d8."
+  },
+  {
+    "fen": "2kr3r/6pp/p1p1pn2/2b5/3Pq3/1QP5/PP3KPP/R1B4R b - - 2 18",
+    "line": [
+      "Ng4+",
+      "Kg3",
+      "Bd6+",
+      "Bf4",
+      "Qxf4+"
+    ],
+    "miss": "Bd6",
+    "reply": [
+      "Bg5",
+      "Qf5+"
+    ],
+    "tip": "The knight and bishop give consecutive checks. When the bishop blocks on f4, the queen takes it with another check."
+  },
+  {
+    "fen": "3k1b1r/ppp5/3p4/3Nn3/4P1P1/1P6/PBP2K2/R2Q1R1q b - - 2 25",
+    "line": [
+      "Qh2+",
+      "Ke1",
+      "Qg3+",
+      "Kd2",
+      "Bh6+"
+    ],
+    "miss": "Qf3+",
+    "reply": [
+      "Qxf3",
+      "Rh2+",
+      "Kg3"
+    ],
+    "tip": "Follow the king with two queen checks. Then bring the bishop into the attack on h6, checking down the diagonal to d2."
+  },
+  {
+    "fen": "r1bqkb1r/ppp2ppp/8/3NP3/1nB5/8/PPPP2PP/R1BQK1NR b KQkq - 0 7",
+    "line": [
+      "Qh4+",
+      "g3",
+      "Qe4+",
+      "Kf2",
+      "Nxd5"
+    ],
+    "miss": "Nxd5",
+    "reply": [
+      "Nf3",
+      "Nb6",
+      "Bb3"
+    ],
+    "tip": "The first check induces g3. Change diagonals with another check before taking the knight on d5."
+  },
+  {
+    "fen": "2rqr1k1/ppp2pbp/2n3p1/1N1p1bN1/3PnBP1/PB6/1PP2P1P/R2Q1RK1 b - - 0 14",
+    "line": [
+      "Nxg5",
+      "gxf5",
+      "Nh3+",
+      "Kh1",
+      "Nxf4"
+    ],
+    "miss": "Bd7",
+    "reply": [
+      "Nxf7",
+      "Kxf7"
+    ],
+    "tip": "The knight has a forcing route from g5 through h3 to f4. The check on h3 buys the time to capture the bishop."
+  },
+  {
+    "fen": "rnb1kbnr/pppp1ppp/8/4p3/2B1P3/5N1q/PPPP1P1P/RNBQK1R1 w Qkq - 2 5",
+    "line": [
+      "Bxf7+",
+      "Kd8",
+      "Rg3",
+      "d6",
+      "Rxh3"
+    ],
+    "miss": "Nxe5",
+    "reply": [
+      "f6",
+      "Bf7+",
+      "Kd8"
+    ],
+    "tip": "Check before attacking the queen. The king moves to d8, then the rook lifts to g3 and captures on h3."
+  },
+  {
+    "fen": "r2r2k1/pQ1b3p/2p1p1p1/q4p2/3PpB2/P3P3/5PPP/R1R3K1 w - - 4 20",
+    "line": [
+      "Bc7",
+      "Qb5",
+      "Qxb5",
+      "cxb5",
+      "Bxd8"
+    ],
+    "miss": "a4",
+    "reply": [
+      "Qb6",
+      "Rab1"
+    ],
+    "tip": "The bishop on c7 targets d8. Trade queens on b5 before collecting the rook with the bishop."
+  },
+  {
+    "fen": "2kr3N/ppp3pp/8/4n3/2Pq4/1P2bPP1/P2N2KP/1RBQ4 b - - 2 22",
+    "line": [
+      "Bxd2",
+      "Qxd2",
+      "Qxd2+",
+      "Bxd2",
+      "Rxd2+"
+    ],
+    "miss": "Rxh8",
+    "reply": [
+      "Bb2",
+      "Qd7",
+      "Nf1"
+    ],
+    "tip": "Count every capture on d2. Both queens and a pair of bishops disappear, leaving the rook to collect the last piece with check."
+  },
+  {
+    "fen": "Nnbk2nr/pp4p1/8/5R2/P2PB1p1/1PN3qP/2P5/R1BQ1K2 b - - 2 22",
+    "line": [
+      "Bxf5",
+      "Qd3",
+      "Qxd3+",
+      "cxd3",
+      "Bxe4"
+    ],
+    "miss": "Qxh3+",
+    "reply": [
+      "Bg2",
+      "Bxf5",
+      "Bxh3"
+    ],
+    "tip": "Take the rook, then trade queens with check. After the pawn recaptures, the bishop on f5 can collect the bishop on e4."
+  },
+  {
+    "fen": "4r3/p5k1/1p4pp/8/4R3/5P2/PPr1pKPP/4R3 b - - 3 27",
+    "line": [
+      "Rxe4",
+      "fxe4",
+      "Rxb2",
+      "Rxe2",
+      "Rxe2+"
+    ],
+    "miss": "Rd8",
+    "reply": [
+      "R4xe2",
+      "Rdd2",
+      "Rxd2"
+    ],
+    "tip": "The first rook exchange pulls the pawn to e4. On the second rank, take the pawn and then capture the opposing rook with check."
+  },
+  {
+    "fen": "rnb1k2r/pppp1ppp/6q1/2b5/2B1n3/5N2/PPPP1PPP/RNBQR1K1 b kq - 6 7",
+    "line": [
+      "Bxf2+",
+      "Kh1",
+      "Bxe1",
+      "Qxe1",
+      "O-O"
+    ],
+    "miss": "d6",
+    "reply": [
+      "d4",
+      "O-O",
+      "dxc5"
+    ],
+    "tip": "The bishop check on f2 sets up a capture on e1. After winning the exchange, castle to get the king out of the center."
+  },
+  {
+    "fen": "r1b1kb1r/ppppqNpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+    "line": [
+      "d5",
+      "Bxd5",
+      "Nxd5",
+      "exd5",
+      "Qxf7"
+    ],
+    "miss": "Qb4",
+    "reply": [
+      "Na3",
+      "Na5"
+    ],
+    "tip": "The pawn break pulls the bishop off the diagonal to f7. Exchange on d5 before using the queen to take the knight."
+  },
+  {
+    "fen": "4r1k1/2p2rpp/1p3n2/p1q1p3/3n4/2NP1NQP/PP2RPP1/2KR4 w - - 6 24",
+    "line": [
+      "Rxe5",
+      "Rxe5",
+      "Qxe5",
+      "Nxf3",
+      "Qxc5"
+    ],
+    "miss": "Nxe5",
+    "reply": [
+      "Nxe2+",
+      "Kb1",
+      "Nxg3"
+    ],
+    "tip": "After the rook trade, your queen is on e5. Look across the fifth rank for the opposing queen before reacting to the knight capture."
+  },
+  {
+    "fen": "r1bq1rk1/pppp1pp1/7p/2bBN3/3nP3/3P4/PPP2PPP/R1BQ1RK1 b - - 0 9",
+    "line": [
+      "d6",
+      "Nxf7",
+      "Rxf7",
+      "Bxf7+",
+      "Kxf7"
+    ],
+    "miss": "Qh4",
+    "reply": [
+      "Ng6",
+      "Qf6",
+      "Nxf8"
+    ],
+    "tip": "The pawn advance invites a sequence on f7. Work through the last recapture by the king to see both opposing minor pieces disappear."
+  },
+  {
+    "fen": "2r2k1r/2Pq4/6p1/pN3bBp/P2Pn3/1B5P/1P4P1/4RQK1 b - - 2 29",
+    "line": [
+      "Nxg5",
+      "Qf4",
+      "Nf7",
+      "Bxf7",
+      "Kxf7"
+    ],
+    "miss": "Kg7",
+    "reply": [
+      "Bf4",
+      "Rhe8",
+      "Qf3"
+    ],
+    "tip": "The knight takes a bishop, then returns to f7. When the second bishop captures it, the king can recapture."
+  },
+  {
+    "fen": "6qr/2k1n1b1/1pn3p1/4p1Np/QBPpPp2/3P1P2/R5PP/1N4K1 b - - 0 23",
+    "line": [
+      "Bf6",
+      "h4",
+      "Bxg5",
+      "hxg5",
+      "Nxb4"
+    ],
+    "miss": "Nxb4",
+    "reply": [
+      "Qxb4",
+      "Nc6"
+    ],
+    "tip": "After taking the knight on g5, look across the board. The pawn recapture gives you time to take a bishop on b4."
+  },
+  {
+    "fen": "8/5pk1/2p3p1/2q3Pp/1QP1P3/KP6/P7/8 b - - 4 39",
+    "line": [
+      "Qxb4+",
+      "Kxb4",
+      "h4",
+      "Kc5",
+      "h3"
+    ],
+    "miss": "Qxg5",
+    "reply": [
+      "Qc3+",
+      "f6",
+      "b4"
+    ],
+    "tip": "Exchange queens with check to draw the king to b4. The h-pawn can now race down the opposite wing."
+  },
+  {
+    "fen": "8/1k6/1p1p1p2/1K1P2p1/P1P1P1P1/5P2/8/8 w - - 1 41",
+    "line": [
+      "a5",
+      "bxa5",
+      "Kxa5",
+      "Ka7",
+      "Kb5"
+    ],
+    "miss": "Kb4",
+    "reply": [
+      "Ka6",
+      "Kc3"
+    ],
+    "tip": "The a-pawn break draws the b-pawn away. Recapture with the king, then return to b5 to support the central pawns."
+  },
+  {
+    "fen": "rnb1kbnr/ppp4p/3p4/4p3/2B1Pp1q/2P2P2/PP1PN2P/RNBQK2R w KQkq - 2 8",
+    "line": [
+      "Ng3",
+      "fxg3",
+      "Ke2",
+      "g2",
+      "Rg1"
+    ],
+    "miss": "Kf1",
+    "reply": [
+      "Bh3+",
+      "Kg1",
+      "Ne7"
+    ],
+    "tip": "The knight blocks the queen’s diagonal. After the pawn takes it, move the king and put the rook on g1 to stop promotion."
+  },
+  {
+    "fen": "2kr3r/Qp4pp/3P4/4np2/1qP1p3/1P5P/P4PB1/2RR2K1 b - - 3 22",
+    "line": [
+      "Nc6",
+      "d7+",
+      "Rxd7",
+      "Qa8+",
+      "Nb8"
+    ],
+    "miss": "Nf3+",
+    "reply": [
+      "Bxf3",
+      "exf3",
+      "a3"
+    ],
+    "tip": "The advanced d-pawn and queen checks are urgent. After the rook takes d7, the knight can return to b8 to block the next check."
+  },
+  {
+    "fen": "6qr/6b1/1Qnk2p1/R3p1Np/2PpPp2/3n1P2/6PP/1N4K1 b - - 1 27",
+    "line": [
+      "Qb8",
+      "c5+",
+      "Kd7",
+      "Rb5",
+      "Qxb6"
+    ],
+    "miss": "Bf6",
+    "reply": [
+      "Rd5+",
+      "Qxd5",
+      "exd5"
+    ],
+    "tip": "The pawn check interrupts your queen attack. Find a king square that lets you resume the attack on b6."
+  },
+  {
+    "fen": "r3k1nr/pbp2ppp/3b1q2/1NBp4/8/2P5/PP3PPP/RN1Q1RK1 b kq - 3 12",
+    "line": [
+      "Bxc5",
+      "Nxc7+",
+      "Kf8",
+      "Nxa8",
+      "Bxa8"
+    ],
+    "miss": "O-O-O",
+    "reply": [
+      "Bxd6",
+      "cxd6",
+      "Nxa7+"
+    ],
+    "tip": "The knight fork looks dangerous. After the king steps away, the bishop on b7 can recapture the knight that takes the rook."
+  },
+  {
+    "fen": "r1b1k1nr/pppp1ppp/5q2/8/1P2P3/4Bn2/P4PPP/RN1QKB1R w KQkq - 2 9",
+    "line": [
+      "gxf3",
+      "Qxa1",
+      "Bd4",
+      "Qxa2",
+      "Bxg7"
+    ],
+    "miss": "Qxf3",
+    "reply": [
+      "Qxa1",
+      "Bd3"
+    ],
+    "tip": "The queen raids a1 and a2. Use those moves to bring the bishop to d4 and take on g7 near the king."
+  },
+  {
+    "fen": "rn1qk2r/pp3ppp/2p2n2/2bP1b2/2B1N3/3Q1P2/PPPP2PP/R1B1K1NR w KQkq - 1 9",
+    "line": [
+      "dxc6",
+      "Qe7",
+      "cxb7",
+      "Bxe4",
+      "Qxe4"
+    ],
+    "miss": "g4",
+    "reply": [
+      "Nxe4",
+      "fxe4"
+    ],
+    "tip": "The pawn on c6 can advance by capturing on b7. When the bishop takes your knight, recover the bishop with the queen."
+  },
+  {
+    "fen": "6k1/1p1b2p1/1p1pq2p/2p1p3/2B5/2P2P1P/rP2Q1P1/3R2K1 b - - 3 25",
+    "line": [
+      "b5",
+      "Bxe6+",
+      "Bxe6",
+      "Rxd6",
+      "b4"
+    ],
+    "miss": "Qxc4",
+    "reply": [
+      "Qxc4+",
+      "Kh8",
+      "Qxa2"
+    ],
+    "tip": "The b-pawn attacks the bishop. After the exchange on e6, keep the pawn moving to gain space on the queenside."
+  },
+  {
+    "fen": "rnb1B3/p1pp2kp/2q3p1/b1P1P1N1/8/P6P/2Q2PP1/R4RK1 b - - 0 24",
+    "line": [
+      "Bb7",
+      "f4",
+      "Na6",
+      "e6",
+      "Rxe8"
+    ],
+    "miss": "Na6",
+    "reply": [
+      "Qc4",
+      "Qe6",
+      "Nxe6+"
+    ],
+    "tip": "Develop the bishop and knight while watching the back rank. The final rook capture removes the bishop on e8."
+  },
+  {
+    "fen": "r7/2k5/1pP5/1Pb1pBp1/P3P1P1/5P1r/5RK1/R7 b - - 3 31",
+    "line": [
+      "Rah8",
+      "Rfa2",
+      "Bd4",
+      "a5",
+      "Bxa1"
+    ],
+    "miss": "Bxf2",
+    "reply": [
+      "Kxh3",
+      "Rd8"
+    ],
+    "tip": "Move the a-rook to the h-file. The bishop can then switch to d4, looking down the diagonal toward the rook on a1."
+  },
+  {
+    "fen": "2kr3r/1pp2ppp/3p1q2/8/1PBpP3/3P3P/P4PP1/1N1QK2R b K - 1 18",
+    "line": [
+      "d5",
+      "Bxd5",
+      "Rxd5",
+      "exd5",
+      "Re8+"
+    ],
+    "miss": "Rhe8",
+    "reply": [
+      "O-O",
+      "Qg6",
+      "b5"
+    ],
+    "tip": "The pawn break opens the d-file for the rook. After the rook sacrifice, the other rook reaches e8 with check before White can castle."
+  },
+  {
+    "fen": "rnbq1rk1/p5pp/4p3/1Nbp4/6N1/2Q5/PPP2nPP/R1B1KB2 w Q - 2 16",
+    "line": [
+      "Nh6+",
+      "gxh6",
+      "Bxh6",
+      "Rf6",
+      "Qxc5"
+    ],
+    "miss": "Qxc5",
+    "reply": [
+      "Nxg4",
+      "Bd2",
+      "Nd7"
+    ],
+    "tip": "The knight check draws the g-pawn onto h6. The bishop recaptures there, then the queen takes the bishop on c5."
+  },
+  {
+    "fen": "2k1rb1r/2p3pp/p2q4/3pnb2/Pp3B2/1BN3P1/1PP2P1P/R2QR1K1 w - - 0 17",
+    "line": [
+      "Nb5",
+      "axb5",
+      "axb5",
+      "Bg4",
+      "Qxg4+"
+    ],
+    "miss": "Nxd5",
+    "reply": [
+      "g5",
+      "Bxe5",
+      "Rxe5"
+    ],
+    "tip": "The knight sacrifice changes the pawn structure on the b-file. When the bishop comes to g4, take it with check."
+  },
+  {
+    "fen": "rnb2rk1/pppp1ppp/1q1b4/6B1/1PBpP3/2P2N1P/P4PP1/R2Q1RK1 w - - 0 14",
+    "line": [
+      "e5",
+      "Bxe5",
+      "Nxe5",
+      "d5",
+      "Bxd5"
+    ],
+    "miss": "cxd4",
+    "reply": [
+      "h6",
+      "Bd2",
+      "Be7"
+    ],
+    "tip": "The e-pawn attacks through the center. After the bishop takes, recapture with the knight and meet the d-pawn push with a bishop capture."
+  },
+  {
+    "fen": "rnb1k2r/1ppp3p/p2b1p2/3P2p1/PP2P3/2P1BR2/5P2/RN1QKB1q w Qkq - 0 17",
+    "line": [
+      "Nd2",
+      "Qh6",
+      "Nc4",
+      "Be5",
+      "Nxe5"
+    ],
+    "miss": "Rxf6",
+    "reply": [
+      "Be5",
+      "Rf5"
+    ],
+    "tip": "Reroute the knight through d2 and c4. From c4 it can take the bishop on e5."
+  },
+  {
+    "fen": "r4rk1/pp3p2/1qp3pQ/4b3/2PpP1n1/N2P1R2/PP1B2PP/1R4K1 w - - 9 23",
+    "line": [
+      "Qg5",
+      "Nxh2",
+      "Rh3",
+      "Rfe8",
+      "Rxh2"
+    ],
+    "miss": "Qh4",
+    "reply": [
+      "Ne3",
+      "Rh3",
+      "Kg7"
+    ],
+    "tip": "The knight takes a pawn on h2. Use the third rank to bring the rook to h3, then collect the knight."
+  },
+  {
+    "fen": "r1b1B3/p1pp1Q1N/2q3pk/b1n1P3/8/P6P/5PP1/R4RK1 b - - 0 27",
+    "line": [
+      "Bb7",
+      "f3",
+      "Qe6",
+      "Nf6",
+      "Qxf7"
+    ],
+    "miss": "Ba6",
+    "reply": [
+      "Nf6",
+      "Qxf6",
+      "Qxf6"
+    ],
+    "tip": "Develop the bishop, then use the queen on e6 to attack f7. The knight move leaves the opposing queen available there."
+  },
+  {
+    "fen": "rnb2rk1/pppp1ppp/3q1n2/2bNp3/2B1P3/3P1N1P/PPP2PP1/R1BQ1RK1 w - - 1 9",
+    "line": [
+      "d4",
+      "Bxd4",
+      "Nxd4",
+      "exd4",
+      "e5"
+    ],
+    "miss": "Nxf6+",
+    "reply": [
+      "Qxf6",
+      "c3"
+    ],
+    "tip": "The d-pawn break draws the bishop onto d4. After the knight exchange, advance the e-pawn to gain another tempo in the center."
+  },
+  {
+    "fen": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+    "line": [
+      "Nxf7",
+      "Kxf7",
+      "Qf3+",
+      "Ke6",
+      "Nc3"
+    ],
+    "miss": "d3",
+    "reply": [
+      "f6",
+      "Nc3"
+    ],
+    "tip": "The knight sacrifice pulls the king out to f7. Check on f3, then develop another attacker while the king is exposed on e6."
+  }
+]

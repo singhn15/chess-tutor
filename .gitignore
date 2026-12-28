@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+chess_com_games_pgn/
+test-results/
+playwright-report/
+.local/
+*.tsbuildinfo
+public/engine/
