@@ -237,6 +237,7 @@ function App() {
               <Route path="/analyze/:id?" element={<Games />} />
               <Route path="/report" element={<Report />} />
               <Route path="/puzzles/:id?" element={<Trainer />} />
+              <Route path="/lessons/study/:topic?" element={<Lessons />} />
               <Route path="/lessons/:id?" element={<Lessons />} />
               <Route path="*" element={<Navigate replace to="/play" />} />
             </Routes>

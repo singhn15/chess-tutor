@@ -1,8 +1,6 @@
-import { spawn } from "node:child_process";
-import { createInterface } from "node:readline";
 import { mkdir, readdir, readFile, writeFile, rename } from "node:fs/promises";
-import { Engine } from "../src/engine.ts";
-import { analyze } from "../src/analysis.ts";
+import { localEngine } from "./localEngine.ts";
+import { analyze, verifyPuzzles } from "../src/analysis.ts";
 import { detectPlayer, parseGame, splitPgn } from "../src/imports.ts";
 const dir = "chess_com_games_pgn";
 const input = (
@@ -21,23 +19,21 @@ console.log(player, games.length, games[0].opening, games[0].moves.length);
 await mkdir(".local", { recursive: true });
 const done = new Set(await readdir(".local"));
 async function run() {
-  const child = spawn(
-    process.execPath,
-    ["node_modules/stockfish/bin/stockfish-19-lite-single.js"],
-    { stdio: ["pipe", "pipe", "inherit"] },
-  );
-  const engine = new Engine({
-    send: (m) => child.stdin.write(m + "\n"),
-    listen: (f) => createInterface({ input: child.stdout }).on("line", f),
-    close: () => child.kill(),
-  });
+  const engine = localEngine();
   try {
     await engine.ready;
     while (games.length) {
       const game = games.shift()!;
       const file = game.id + ".json";
-      if (done.has(file) && !process.argv.includes("--refresh")) continue;
-      const results = await analyze(game, engine);
+      const cached = done.has(file) && !process.argv.includes("--refresh");
+      if (cached && !process.argv.includes("--verify")) continue;
+      const results = cached
+        ? await verifyPuzzles(
+            game,
+            JSON.parse(await readFile(".local/" + file, "utf8")).reviews,
+            engine,
+          )
+        : await analyze(game, engine);
       await writeFile(
         ".local/" + file + ".tmp",
         JSON.stringify({ side: game.side, reviews: results }),
@@ -49,4 +45,6 @@ async function run() {
     engine.close();
   }
 }
-await Promise.all([run(), run()]);
+await Promise.all(
+  Array.from({ length: process.argv.includes("--verify") ? 5 : 2 }, run),
+);

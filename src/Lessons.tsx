@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useLocation } from "react-router-dom";
+import StudyPage from "./Study";
+import { Training } from "./Training";
+import { Explore } from "./Explore";
 import {
   ShieldCheck,
   ChessKnight,
@@ -16,7 +19,7 @@ import {
   ArrowRight,
   RotateCcw,
 } from "lucide-react";
-import type { Move } from "chess.js";
+import { Chess, type Move } from "chess.js";
 import { Board, playSound } from "./Board";
 import {
   courses,
@@ -42,16 +45,23 @@ function Exercise({
   const [message, say] = useState("");
   const [attempt, reset] = useState(0);
   const [alternative, compare] = useState<Move>();
+  const [explore, open] = useState<number>();
+  const [guide, guideMe] = useState(false);
   const current = l.moves[index],
     previous = l.moves[index - 1];
+  const concludingMove = challenge && !current ? l.concludingMove : undefined;
+  const boardMove = concludingMove ?? previous;
   const followUp = !challenge && index > 0 ? l.followUp : undefined;
-  function play(move: Move) {
+  const [saving, setSaving] = useState(false);
+  async function play(move: Move) {
+    if (saving) return;
     if (move.lan !== current.lan) {
       if (challenge) {
         compare(move);
         reset((a) => a + 1);
         return;
       }
+      compare(move);
       say(
         move.san +
           " is legal. Try another move with the " +
@@ -76,20 +86,67 @@ function Exercise({
     hint(false);
     if (reply) {
       say(
-        "Good. After " +
+        "After " +
           move.san +
-          " your opponent played " +
+          (new Chess(move.after).moves().length === 1
+            ? ", the only legal reply is "
+            : ", one possible reply is ") +
           reply.san +
           (challenge || l.followUp ? "." : ". Find the follow-up."),
       );
       setIndex(index + 2);
     } else {
       say("");
-      setIndex(index + 1);
-      db.lessons
-        .put({ id: l.id, completed: Date.now() })
-        .catch(() => say("Could not save progress."));
+      setSaving(true);
+      try {
+        await db.lessons.put({ id: l.id, completed: Date.now() });
+      } catch {
+        say("Could not save progress.");
+      } finally {
+        setSaving(false);
+        setIndex(index + 1);
+      }
     }
+  }
+  if (explore !== undefined) {
+    const branches = [
+      {
+        title: "Lesson line",
+        moves: [
+          ...l.moves.map((m) => m.san),
+          ...(challenge ? l.continuation : []),
+        ],
+        note: l.takeaway,
+      },
+    ];
+    if (challenge && l.alternative)
+      branches.push({
+        title: "Alternative",
+        moves: l.alternative,
+        note: l.contrast!,
+      });
+    if (challenge)
+      branches.push({
+        title: "Game move",
+        moves: [l.miss, ...l.reply],
+        note: "Only the first move is from the game. The rest is one Stockfish line. A different move may also work.",
+      });
+    if (alternative)
+      branches.push({
+        title: "Your idea",
+        moves: [...l.moves.slice(0, index).map((m) => m.san), alternative.san],
+        note: "What is the strongest reply to your move? Check for captures and threats before evaluating the trade.",
+      });
+    return (
+      <Explore
+        startAt={alternative && explore === 0 ? index + 1 : 0}
+        initial={alternative && explore === 0 ? branches.length - 1 : explore}
+        fen={l.fen}
+        orientation={l.side}
+        branches={branches}
+        close={() => open(undefined)}
+      />
+    );
   }
   return (
     <div className="stack">
@@ -101,16 +158,25 @@ function Exercise({
         <Board
           key={attempt}
           orientation={l.side}
-          fen={previous?.after ?? l.fen}
-          last={previous}
+          fen={boardMove?.after ?? l.fen}
+          last={boardMove}
           arrow={tip ? current?.lan : undefined}
-          onMove={current ? play : undefined}
+          onMove={current && !saving ? play : undefined}
         />
         <div className="card pad stack fit">
           <small>
             {levels[level]} · Lesson {number} of 40
           </small>
           <h2>{l.title}</h2>
+          {challenge && l.study && (
+            <Link
+              className="button primary"
+              to={"/lessons/study/" + l.study + "?decision=" + l.decision}
+            >
+              Compare the plans
+              <ArrowRight />
+            </Link>
+          )}
           {!challenge && !followUp && <p>{l.body}</p>}
           {current ? (
             <>
@@ -120,13 +186,40 @@ function Exercise({
               {message && <p role="status">{message}</p>}
               <p className="task">
                 {challenge
-                  ? "Find Stockfish’s move · " +
+                  ? (l.prompts?.[index / 2] ??
+                      (index === 0
+                        ? l.goal
+                        : "After " +
+                          previous.san +
+                          ", what is the follow-up?")) +
+                    " · " +
                     (index / 2 + 1) +
                     " of " +
                     (level + 1)
                   : (followUp ?? l.task)}
               </p>
-              {alternative && <MoveFeedback key={attempt} move={alternative} />}
+              {alternative && (
+                <MoveFeedback
+                  key={attempt}
+                  move={alternative}
+                  expected={current}
+                />
+              )}
+              {challenge && (
+                <button onClick={() => guideMe(!guide)}>
+                  {guide ? "Hide the idea" : "Explain the idea"}
+                </button>
+              )}
+              {challenge && guide && (
+                <>
+                  <p>{l.takeaway}</p>
+                  {l.contrast && (
+                    <button onClick={() => open(1)}>
+                      Compare the alternative
+                    </button>
+                  )}
+                </>
+              )}
               <button aria-pressed={tip} onClick={() => hint(!tip)}>
                 <Lightbulb />
                 {tip ? "Hide" : "Show"} demonstration
@@ -138,13 +231,37 @@ function Exercise({
                 <CheckCircle />
                 Lesson complete
               </h3>
-              <p>{l.moves.map((m) => m.san).join(" ")}</p>
+              <p>
+                {l.moves.map((m) => m.san).join(" ")}
+                {challenge && concludingMove && (
+                  <>
+                    <br />
+                    {l.continuation.length === 1
+                      ? (concludingMove.color === "b" ? "Black" : "White") +
+                        "’s final reply"
+                      : "Continuation"}{" "}
+                    · {l.continuation.join(" ")}
+                  </>
+                )}
+              </p>
               <p>{l.takeaway}</p>
+              {challenge && l.alternative && (
+                <details>
+                  <summary>What if the line changes?</summary>
+                  <div className="stack">
+                    <p>{l.alternative.join(" ")}</p>
+                    <p>{l.contrast}</p>
+                    <button onClick={() => open(1)}>
+                      Play the alternative
+                    </button>
+                  </div>
+                </details>
+              )}
               {challenge && (
                 <p>
                   Played in the game · {l.miss}
                   <br />
-                  Stockfish’s response · {l.reply.join(" ")}
+                  One possible continuation · {l.reply.join(" ")}
                 </p>
               )}
               {message && <p>{message}</p>}
@@ -157,10 +274,12 @@ function Exercise({
               </Link>
             </>
           )}
-          {(index > 0 || message) && (
+          <button onClick={() => open(0)}>Explore both sides</button>
+          {!saving && (index > 0 || message) && (
             <button
               onClick={() => {
                 setIndex(0);
+                guideMe(false);
                 compare(undefined);
                 say("");
                 hint(false);
@@ -177,6 +296,13 @@ function Exercise({
   );
 }
 export default function Lessons() {
+  const { pathname } = useLocation();
+  if (pathname === "/lessons/plan") return <Training />;
+  if (pathname.startsWith("/lessons/study"))
+    return <StudyPage key={pathname} />;
+  return <Exercises />;
+}
+function Exercises() {
   const { id } = useParams();
   const { target, minutes, lessonLevel, change } = usePrefs();
   const level = levels[lessonLevel] ? lessonLevel : 0;
@@ -213,21 +339,35 @@ export default function Lessons() {
   ];
   return (
     <div className="stack">
+      <section className="card pad focus row wrap">
+        <div className="grow">
+          <h2>Road to {target}</h2>
+          <p>Practice one decision and track it in your next 20 rapid games.</p>
+        </div>
+        <Link className="button primary" to="/lessons/plan">
+          Training plan
+          <ArrowRight />
+        </Link>
+        <Link className="button" to="/lessons/study">
+          Openings & tactics
+        </Link>
+      </section>
+      <h2>Move exercises</h2>
       <LevelPicker
         level={level}
         select={(lessonLevel) => change({ lessonLevel })}
         description={
           [
             "40 guided exercises with step-by-step instructions.",
-            "40 game positions. Find two moves against a Stockfish reply.",
-            "40 game positions. Calculate three moves against two Stockfish replies.",
+            "40 game positions. Calculate two moves against one possible reply.",
+            "40 game positions. Calculate three moves and compare different defenses.",
           ][level]
         }
       />
       <section className="card pad focus stack">
         <div className="row wrap">
           <div className="grow">
-            <h2>Road to {target}</h2>
+            <h2>{levels[level]} progress</h2>
             <p>
               {done.size} of 40 complete · {minutes} min daily goal
             </p>
@@ -283,7 +423,7 @@ export default function Lessons() {
                     ) : (
                       <span className="muted">{((l.id - 1) % 40) + 1}.</span>
                     )}
-                    {l.title}
+                    {"goal" in l ? l.goal : l.title}
                     <ChevronRight className="push" />
                   </Link>
                 ))}

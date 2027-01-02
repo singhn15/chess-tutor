@@ -7,7 +7,7 @@ import {
 } from "chess.js";
 import { terminal, type Engine } from "./engine.ts";
 import type { Game, Grade, Phase, Review, Search, Theme } from "./model.ts";
-import { position, other } from "./model.ts";
+import { major, position, other } from "./model.ts";
 
 export const pieceNames = {
   p: "pawn",
@@ -82,6 +82,14 @@ function bestIdea(board: Chess, move: Move, phase: Phase) {
     return "promotes the pawn to a " + pieceNames[move.promotion];
   if (move.isKingsideCastle() || move.isQueensideCastle())
     return "moves the king off the central files and brings the rook into play";
+  if (move.isEnPassant())
+    return (
+      "takes the pawn on " +
+      move.to[0] +
+      move.from[1] +
+      " en passant" +
+      (board.isCheck() ? " with check" : "")
+    );
   if (move.captured)
     return (
       "takes the " +
@@ -231,34 +239,45 @@ export function review(
       );
     if (phase === "Opening" && i >= 8) {
       const home = side === "w" ? "1" : "8";
-      const left = ["b", "c", "f", "g"].filter((f) =>
-        ["b", "n"].includes(played.get((f + home) as Square)?.type ?? ""),
-      ).length;
+      const left = ["b", "c", "f", "g"].filter((f) => {
+        const p = played.get((f + home) as Square);
+        return p?.color === side && p.type === ("bg".includes(f) ? "n" : "b");
+      }).length;
       if (left >= 3 && move.from[1] !== home)
         add(
           "Slow development",
           "At least three minor pieces are still on their starting squares.",
         );
     }
-    if (reply?.captured && move.san.includes("x") && move.to === reply.to) {
+    if (
+      reply?.captured &&
+      move.san.includes("x") &&
+      move.to === reply.to &&
+      !move.san.includes("=")
+    ) {
       const taken = new Chess(fen).get(reply.to);
       if (taken && values[taken.type] < values[reply.captured])
         add(
           "Losing trades",
           "After " +
             reply.san +
-            " you traded a " +
+            " the immediate exchange costs you a " +
             pieceNames[reply.captured] +
             " for a " +
             pieceNames[taken.type] +
-            ".",
+            ". Check for another recapture.",
         );
     }
   }
-  if (!notes.length) {
+  if (!notes.length || loss >= 100) {
     const idea = bestIdea(board, best, phase);
-    notes.push(best.san + " " + idea + ".");
-    if (reply && !exact) {
+    if (!notes.some((note) => note.startsWith(best.san + " ")))
+      notes.unshift(best.san + " " + idea + ".");
+    if (
+      reply &&
+      !exact &&
+      !notes.some((note) => note.includes(reply.san + " "))
+    ) {
       played.move(reply);
       notes.push(
         "After " +
@@ -283,6 +302,41 @@ export function review(
     themes,
     reason: notes.join(" "),
   };
+}
+export const puzzleNodes = 220000;
+
+// Recheck both positions at the same depth budget, keeping repetition history.
+export async function verifyPuzzles(
+  game: Game,
+  results: Review[],
+  engine: Engine,
+) {
+  const board = new Chess(game.start);
+  const history: string[] = [];
+  async function evaluate() {
+    const fen = board.fen();
+    engine.transport.send("ucinewgame");
+    return engine.search(
+      fen,
+      puzzleNodes,
+      3,
+      history.length ? game.start + " moves " + history.join(" ") : game.start,
+    );
+  }
+  for (const [i, m] of game.moves.entries()) {
+    const row = results[i];
+    const before =
+      m.color === game.side && major(row) && !row.verified
+        ? await evaluate()
+        : undefined;
+    history.push(board.move(m.san).lan);
+    if (!before) continue;
+    const after =
+      (i === game.moves.length - 1 ? terminal(board) : undefined) ??
+      (await evaluate());
+    results[i] = { ...review(game, i, before, after), verified: true };
+  }
+  return results;
 }
 export async function analyze(
   game: Game,
@@ -309,5 +363,5 @@ export async function analyze(
     before = after;
     progress?.(i + 1);
   }
-  return results;
+  return verifyPuzzles(game, results, engine);
 }

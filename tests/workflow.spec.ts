@@ -36,6 +36,28 @@ test.beforeEach(async ({ page }) => {
   });
   await page.route("**/api/folder", (route) => route.fulfill({ json: [] }));
 });
+test("Intermediate lesson 11 shows Black’s recapture after the exchange", async ({
+  page,
+}) => {
+  await page.goto("/lessons/51");
+  await expect(page.getByText("Intermediate · Lesson 11 of 40")).toBeVisible();
+  await move(page, "d4", "c4");
+  await expect(page.locator(".task")).toContainText("2 of 2");
+  await move(page, "d1", "d8");
+  await expect(page.getByText("Lesson complete")).toBeVisible();
+  await expect(
+    page.getByText("Black’s final reply · Rxd8", { exact: false }),
+  ).toBeVisible();
+  await expect(
+    page.locator('[data-square="d8"] [data-piece="bR"]'),
+  ).toBeVisible();
+  await expect(
+    page.locator('[data-square="e1"] [data-piece="wR"]'),
+  ).toBeVisible();
+  await expect(
+    page.locator('[data-piece="bQ"], [data-piece="wQ"]'),
+  ).toHaveCount(0);
+});
 test("practice, hint, takeback and change sides", async ({ page }) => {
   await page.goto("/play");
   await page.getByText("Hint", { exact: true }).click();
@@ -140,4 +162,136 @@ test("queen against king prompts for the king move and then the mate", async ({
   await move(page, "b5", "b7");
   await expect(page.getByText("Lesson complete")).toBeVisible();
   await expect(page.getByText("Kc6 Ka8 Qb7#")).toBeVisible();
+});
+test("compare both queen responses, extend a line, and retain the first choice", async ({
+  page,
+}) => {
+  await page.goto("/lessons/55");
+  await move(page, "f6", "g6");
+  await expect(
+    page.locator('[data-square="h3"] [data-piece="wQ"]'),
+  ).toBeVisible();
+  await move(page, "g6", "g2");
+  await expect(
+    page.locator('[data-square="g2"] [data-piece="wK"]'),
+  ).toBeVisible();
+  await page.getByText("Compare the plans").click();
+  await expect(page.getByText("What if White declines?")).toBeVisible();
+  await move(page, "g4", "g6");
+  await expect(page.getByText(/bishop survives/)).toBeVisible();
+  await page.getByText(/Defend from the side/).click();
+  await page.getByText("Try another reply").click();
+  await page.getByRole("button", { name: "Kxg2", exact: true }).click();
+  await expect(page.getByText(/White lost pawn, queen/)).toBeVisible();
+  await page.getByText("What could happen next?").click();
+  await expect(page.locator(".suggestion button")).toBeVisible({
+    timeout: 15000,
+  });
+  await page.locator(".suggestion button").click();
+  await expect(page.getByText(/Your line/)).toBeVisible();
+  await page.goto("/lessons/plan");
+  await expect(page.getByText(/0 correct out of 1 tried/)).toBeVisible();
+});
+test("replay an opening from the starting position", async ({ page }) => {
+  await page.goto("/lessons");
+  await page.getByText("Openings & tactics").click();
+  await page.getByText("Italian Game", { exact: true }).click();
+  await page.getByText(/Replay from move one/).click();
+  await page.getByRole("button", { name: "Nc6", exact: true }).click();
+  await expect(
+    page.locator('[data-square="c6"] [data-piece="bN"]'),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await move(page, "f1", "c4");
+  await page.getByText("Next decision").click();
+  await expect(page.getByText("Prepare a pawn break")).toBeVisible();
+});
+
+test("the d4 study shows why the queen cannot finish the recapture", async ({
+  page,
+}) => {
+  await page.goto("/lessons/study/loose?decision=2");
+  await move(page, "d2", "d4");
+  await page.getByRole("button", { name: "Why Nxd4 fails" }).click();
+  await page.locator(".variation button").last().click();
+  await expect(
+    page.locator('[data-square="d4"] [data-piece="bN"]'),
+  ).toBeVisible();
+  await expect(page.locator('[data-piece="wQ"]')).toHaveCount(0);
+  await expect(page.getByText(/White lost pawn, knight, queen/)).toBeVisible();
+});
+
+test("lesson distinguishes the optional defense and shows the last recapture", async ({
+  page,
+}) => {
+  await page.goto("/lessons/58");
+  await move(page, "d1", "f3");
+  await expect(page.locator("p[role=status]")).toContainText(
+    "one possible reply",
+  );
+  await move(page, "a1", "e1");
+  await expect(page.getByText(/Continuation · Bxf3 Bxd6 Bxd6/)).toBeVisible();
+  await expect(
+    page.locator('[data-square="d6"] [data-piece="bB"]'),
+  ).toBeVisible();
+  await page.getByText(/What if the line changes/).click();
+  await page.getByText("Play the alternative").click();
+  await expect(page.getByText(/If Black takes your queen first/)).toBeVisible();
+  await page.goto("/lessons/41");
+  await move(page, "c6", "a5");
+  await expect(page.locator("p[role=status]")).toContainText(
+    "only legal reply",
+  );
+});
+
+test("a verified archive update retires a puzzle without deleting its schedule", async ({
+  page,
+}) => {
+  const { parseGame } = await import("../src/imports");
+  const game = parseGame(pgn, "@white");
+  game.reviews = game.moves.map((m, i) => ({
+    grade: i === 2 ? "Blunder" : "Best",
+    loss: i === 2 ? 300 : 0,
+    solution: m.from + m.to,
+    line: [m.san],
+    phase: "Opening",
+    before: { cp: 0 },
+    after: { cp: 0 },
+    themes: [],
+    reason: "",
+  }));
+  await page.unroute("**/api/folder");
+  await page.route("**/api/folder", (route) => route.fulfill({ json: [game] }));
+  await page.goto("/puzzles");
+  await expect(page.getByText("1 puzzle", { exact: true })).toBeVisible();
+  await page.getByText("Start practice").click();
+  await page.getByText("Show solution").click();
+  await expect(page.getByText("Play the solution")).toBeVisible();
+  game.reviews[2] = {
+    ...game.reviews[2],
+    grade: "Good",
+    loss: 35,
+    verified: true,
+  };
+  await page.reload();
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem("folder-puzzles-v2")))
+    .toBe("yes");
+  await expect(page.getByText("Show solution")).toHaveCount(0);
+  const schedule = await page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((resolve) => {
+      const req = indexedDB.open("ChessTutor");
+      req.onsuccess = () => resolve(req.result);
+    });
+    const records = await new Promise<import("../src/model").Puzzle[]>(
+      (resolve) => {
+        const req = db.transaction("puzzles").objectStore("puzzles").getAll();
+        req.onsuccess = () => resolve(req.result);
+      },
+    );
+    db.close();
+    return records;
+  });
+  expect(schedule).toHaveLength(1);
+  expect(schedule[0].attempts).toBe(1);
 });

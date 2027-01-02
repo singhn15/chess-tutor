@@ -23,7 +23,7 @@ const lesson: Record<Theme, number> = {
 };
 export default function Report() {
   const games = useGames();
-  const puzzles = usePuzzles();
+  const puzzles = usePuzzles(games);
   const [limit, set] = useState(0);
   const [color, select] = useState("");
   const [metric, choose] = useState("Accuracy");
@@ -86,6 +86,9 @@ export default function Report() {
     <div className="stack">
       <div className="row wrap">
         <h2>{analyzed.length} analyzed games</h2>
+        <Link className="accent" to="/lessons/plan">
+          Track rapid progress →
+        </Link>
         <select
           aria-label="Color"
           className="push"

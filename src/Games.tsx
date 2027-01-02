@@ -1,3 +1,4 @@
+import { GameExplorer, Predict } from "./Explore";
 import { Chess } from "chess.js";
 import { useState, useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -379,6 +380,10 @@ function Library() {
 }
 function ReviewPage({ game: g }: { game: Game }) {
   const [params] = useSearchParams();
+  const [mode, setMode] = useState(
+    params.get("study") === "1" ? "predict" : "review",
+  );
+  const [prediction, save] = useState<string[]>([]);
   const reviews = g.reviews!;
   const errors = reviews.flatMap((r, i) =>
     major(r) && g.moves[i].color === g.side ? [i + 1] : [],
@@ -402,6 +407,31 @@ function ReviewPage({ game: g }: { game: Game }) {
       chess.move(san),
     );
   }, [r, g, index, exploringReply]);
+  function close() {
+    setMode("review");
+    save([]);
+  }
+  if (mode === "predict")
+    return (
+      <Predict
+        game={g}
+        index={index}
+        close={close}
+        compare={(moves) => {
+          save(moves);
+          setMode("explore");
+        }}
+      />
+    );
+  if (mode === "explore")
+    return (
+      <GameExplorer
+        game={g}
+        index={index}
+        close={close}
+        prediction={prediction}
+      />
+    );
   const preview = step ? variation[Math.abs(step) - 1] : undefined;
   const mine = own(g);
   const prev = errors.findLast((p) => p < ply),
@@ -509,6 +539,14 @@ function ReviewPage({ game: g }: { game: Game }) {
                   </small>
                 </div>
                 <p>{r.reason}</p>
+                <div className="row wrap">
+                  <button onClick={() => setMode("predict")}>
+                    Test yourself
+                  </button>
+                  <button onClick={() => setMode("explore")}>
+                    Explore both sides
+                  </button>
+                </div>
                 <button
                   aria-pressed={best}
                   onClick={() => show(step === 0 ? undefined : 0)}

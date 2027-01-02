@@ -31,6 +31,7 @@ export type Turn = {
   clock?: number;
 };
 export type Review = {
+  verified?: boolean;
   reply?: string[];
   before: Score;
   after: Score;

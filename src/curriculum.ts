@@ -1,5 +1,5 @@
 import { Chess } from "chess.js";
-import challenges from "./challenges.json";
+import challenges from "./challenges.json" with { type: "json" };
 export const courses = [
   ["Stop losing pieces", "See what is attacked and make safe trades."],
   ["Opening fundamentals", "Build a safe position in the first ten moves."],
@@ -24,9 +24,9 @@ const drills: [
     "Know your piece values",
     "A pawn is worth about 1, a knight or bishop 3, a rook 5 and a queen 9. When two pieces are available, check what can recapture before counting your gain.",
     "Take the most valuable undefended piece.",
-    "6k1/8/2r3p1/8/3N4/8/8/6K1",
+    "6k1/8/2r5/5p2/3N4/8/5PPP/6K1",
     "Nxc6",
-    "The rook is worth five pawns. A knight can take it without being recaptured.",
+    "The knight attacks both c6 and f5. The rook on c6 is worth about five pawns. The f5 pawn is worth one. Neither can be recaptured immediately.",
   ],
   [
     "Defend an attacked piece",
@@ -40,7 +40,7 @@ const drills: [
     "Find the loose piece",
     "An undefended piece becomes a target as soon as you can attack it safely. Scan every square your bishop reaches, including the far edge.",
     "Capture the unprotected rook with your bishop.",
-    "r5k1/8/8/8/4B3/8/8/6K1",
+    "r5k1/8/8/8/4B3/8/5PPP/6K1",
     "Bxa8",
     "Follow the diagonal through d5, c6 and b7. Long-range captures are easy to miss.",
   ],
@@ -50,7 +50,7 @@ const drills: [
     "Take the pawn with your pawn, then recapture after Black replies.",
     "6k1/8/5n2/3p4/4P3/8/8/3R2K1",
     "exd5 Nxd5 Rxd5",
-    "The rook was waiting behind the pawn exchange. Count the whole sequence.",
+    "Black could leave the pawn on d5. If the knight takes it, both pawns disappear and you win the knight. Starting with Rxd5 Nxd5 exd5 would give up your rook for a knight and pawn.",
   ],
   [
     "The safety scan",
@@ -86,11 +86,11 @@ const drills: [
   ],
   [
     "Gain time on the queen",
-    "When a queen comes out early, attack it while developing a piece. Your opponent must spend a move on the queen again.",
+    "When a queen comes out early, attack it while developing a piece. Look for a counterattack before assuming the queen must retreat.",
     "Develop a knight with an attack on the queen.",
     "e4 d5 exd5 Qxd5",
     "Nc3",
-    "Your knight gains a central square while the queen has to move.",
+    "Nc3 attacks d5 and develops a piece. After a retreat like Qa5, you can play d4. Watch the diagonal from a5 to your king.",
   ],
   [
     "Stop the quick mate",
@@ -102,11 +102,11 @@ const drills: [
   ],
   [
     "Knight forks",
-    "A fork attacks two targets. A check is especially useful because the king must respond before the other target can move.",
+    "A fork attacks two targets. A check buys time if the other target cannot help answer it. First check whether anything can capture your knight.",
     "Fork the king and queen, then collect the queen.",
     "3q3k/8/8/4N3/8/8/8/6K1",
     "Nf7+ Kg8 Nxd8",
-    "Look for two targets of the same square color. Work backward to a knight jump that attacks both.",
+    "The fork saves a draw. After Nxd8 your lone knight cannot mate a bare king. The queen could not capture the checking knight on f7.",
   ],
   [
     "Pin to the king",
@@ -128,9 +128,9 @@ const drills: [
     "Discovered attacks",
     "Move one piece to uncover an attack from another. A forcing move by the front piece gives the opponent less time to save the target.",
     "Move the bishop with check to uncover a rook attack on the queen, then take her.",
-    "3q1k2/8/8/8/3B4/8/8/3R2K1",
-    "Bc5+ Kg7 Rxd8",
-    "The rook on d1 attacks through the cleared d-file. Look for batteries of pieces on the same line.",
+    "q3k3/8/B7/8/8/8/8/R5K1",
+    "Bb5+ Kf8 Rxa8+",
+    "Bb5+ clears the a-file while checking along b5–e8. If the king moves, the a1 rook takes the queen. If the queen blocks on c6, Bxc6+ takes it instead.",
   ],
   [
     "Remove the defender",
@@ -174,11 +174,11 @@ const drills: [
   ],
   [
     "Give your king air",
-    "When an enemy rook threatens your back rank, a pawn move can create an escape square. Check whether that square is covered.",
+    "Black threatens Re1 mate. You are a rook down. The immediate task is to survive the check by making an escape square that Black does not cover.",
     "Play the h-pawn one square to create a flight square. Then escape the check.",
     "4r1k1/5ppp/8/8/8/8/5PPP/6K1",
     "h3 Re1+ Kh2",
-    "The escape square on h2 turns a mating threat into an ordinary check.",
+    "The escape to h2 prevents mate on this turn. Black still has the extra rook.",
   ],
   [
     "Improve your worst piece",
@@ -194,7 +194,7 @@ const drills: [
     "Slide your a1 rook to the open d-file.",
     "6k1/pp3ppp/8/8/8/8/PP3PPP/R5K1",
     "Rd1",
-    "Check the seventh rank for future targets. The rook can now invade on d7.",
+    "Check the seventh rank for future targets. If Black leaves the file open, Rd7 attacks b7 and f7.",
   ],
   [
     "Build a pawn chain",
@@ -206,11 +206,11 @@ const drills: [
   ],
   [
     "Trade when ahead",
-    "When ahead in material, a queen trade can remove the biggest source of counterplay. Check the ending that remains.",
+    "Black’s queen checks your king along d7–e6–f5–g4. When ahead in material, look for a queen trade that answers the check and eliminates counterplay.",
     "Exchange queens on d7 and leave yourself an extra rook.",
-    "4k3/3q4/8/8/8/8/8/R2Q2K1",
+    "4k3/3q4/8/8/6K1/8/8/R2Q4",
     "Qxd7+",
-    "After Kxd7 you have a king and rook against a lone king. That is a winning endgame.",
+    "If Black recaptures with Kxd7, the queens are gone and king plus rook can force mate against a lone king. If Black moves away you keep the queen too.",
   ],
   [
     "Make a two-step plan",
@@ -246,8 +246,8 @@ const drills: [
     "The king now guards e4. Walk it in front of your pawn when the opposing king can block it.",
   ],
   [
-    "Opposition and promotion",
-    "When kings face each other with one empty square between, the player who must move usually gives ground. Here your king has already forced its way through.",
+    "Race to promotion",
+    "The black king on h1 cannot reach the c-pawn in two moves. Count how many moves the pawn needs to reach the last rank before deciding whether to move your king.",
     "Advance the c-pawn twice, promoting to a queen.",
     "8/8/2PK4/8/8/8/8/7k",
     "c7 Kg2 c8=Q",
@@ -303,11 +303,11 @@ const drills: [
   ],
   [
     "Read the last move",
-    "After your opponent moves, name every new target. The pawn on d5 has just attacked the bishop on c4.",
-    "Retreat the bishop one square diagonally toward the a-file, preserving the f7 diagonal.",
+    "Black’s d5 pawn attacks both c4 and e4. Before retreating the bishop, see whether you can remove the attacking pawn.",
+    "Capture the attacker with your e-pawn. Check what defends the pawn on its new square.",
     "e4 e5 Nf3 Nc6 Bc4 d5",
-    "Bb3",
-    "The bishop stays active on b3. Asking what changed can save a piece.",
+    "exd5",
+    "The bishop now protects d5. If Qxd5, Bxd5 takes the queen. Bxd5 immediately was also possible. Retreating to b3 allows dxe4, hitting your knight on f3.",
   ],
   [
     "Checks, captures and threats",
@@ -315,11 +315,11 @@ const drills: [
     "Check from c7 with the knight, then take the rook.",
     "r3k3/8/8/1N6/8/8/8/6K1",
     "Nc7+ Kd7 Nxa8",
-    "The rook could not escape during check. Look ahead to your knight’s route out as well.",
+    "The rook could not answer the knight check. With only kings and a single knight left the game is drawn. The fork saved the game.",
   ],
   [
     "Calculate the recapture",
-    "Visualize a capture, the opponent’s best recapture and your next move. Keep track of the piece behind the first attacker.",
+    "Visualize a capture, a possible recapture and your next move. Keep track of the piece behind the first attacker.",
     "Use the pawn to take the knight on e5. When the d-pawn recaptures, take it with your rook.",
     "6k1/8/3p4/4n3/3P4/8/8/4R1K1",
     "dxe5 dxe5 Rxe5",
@@ -331,7 +331,7 @@ const drills: [
     "Answer check by capturing the queen with your king.",
     "6k1/8/8/8/8/8/6q1/6K1",
     "Kxg2",
-    "A fast safety scan can find a simple reply. Spend more time when multiple pieces are in contact.",
+    "The black king is too far away to protect g2. Kxg2 leaves two bare kings and draws immediately.",
   ],
   [
     "Review your own game",
@@ -339,7 +339,7 @@ const drills: [
     "The last move was ...Qh4, aiming at h2 alongside the bishop. Defend h2 by developing your knight.",
     "6k1/8/3b4/8/7q/8/3N1PPP/5RK1",
     "Nf3",
-    "The knight guards h2 and attacks the queen. Replay recurring mistakes in My Puzzles.",
+    "Nf3 guards h2 and attacks the queen. After Qxh2+ the knight could take it. Check for moves that defend and threaten at the same time.",
   ],
 ];
 export const challengeCourses = [
@@ -378,10 +378,27 @@ export const lessons = drills.map(
 );
 
 export const challengeLessons = challenges.map(
-  ({ fen, line, miss, reply, tip }, index) => {
+  (
+    {
+      fen,
+      line,
+      continuation = [],
+      study,
+      decision,
+      goal,
+      contrast,
+      prompts,
+      alternative,
+      miss,
+      reply,
+      tip,
+    },
+    index,
+  ) => {
     const board = new Chess(fen);
     const side = board.turn();
     const moves = line.map((san) => board.move(san));
+    const concludingMove = continuation.map((san) => board.move(san)).at(-1);
     return {
       id: lessons.length + index + 1,
       course: Math.floor((index % 40) / 10),
@@ -390,6 +407,14 @@ export const challengeLessons = challenges.map(
       fen,
       side,
       moves,
+      concludingMove,
+      continuation,
+      study,
+      decision,
+      goal,
+      contrast,
+      prompts,
+      alternative,
       miss,
       reply,
       takeaway: tip,

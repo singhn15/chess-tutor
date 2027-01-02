@@ -74,7 +74,7 @@ export class Engine {
       options[rank - 1] = moves[0];
       if (rank === 1) {
         score = parseScore(line, white);
-        pv = moves.slice(0, 6);
+        pv = moves.slice(0, 12);
       }
     });
     if (!score || !best || best === "(none)")

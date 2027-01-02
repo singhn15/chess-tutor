@@ -18,11 +18,34 @@ db.version(1).stores({
 export { db };
 export const useGames = () =>
   useLiveQuery(() => db.games.orderBy("date").reverse().toArray(), [], []);
-export const usePuzzles = () =>
-  useLiveQuery(() => db.puzzles.orderBy("due").toArray(), [], []);
+// A deeper search can retire a puzzle. Keep its schedule in backups.
+export function usePuzzles(games: Game[]) {
+  const puzzles = useLiveQuery(
+    () => db.puzzles.orderBy("due").toArray(),
+    [],
+    [],
+  );
+  const byId = new Map(games.map((g) => [g.id, g]));
+  return puzzles.filter((p) => {
+    const game = byId.get(p.game);
+    const row = game?.reviews?.[p.index];
+    return (
+      game &&
+      row &&
+      game.moves[p.index]?.color === game.side &&
+      major(row) &&
+      row.line.length
+    );
+  });
+}
 export const useLessons = () =>
   useLiveQuery(() => db.lessons.toArray(), [], []);
 const defaults = {
+  studyAnswers: {} as Record<string, boolean>,
+  trainingStart: "",
+  trainingBaseline: [] as string[],
+  trainingCue: "",
+  trainingFocus: 0,
   lessonLevel: 0,
   puzzleLevel: 0,
   name: "",
@@ -105,15 +128,38 @@ function withClocks(saved: Game, incoming: Game) {
   });
   return { ...saved, moves, reviews };
 }
-export async function saveGames(games: Game[]) {
+export function mergeVerified(saved: Game, incoming: Game) {
+  if (
+    !saved.reviews ||
+    saved.side !== incoming.side ||
+    saved.id !== incoming.id
+  )
+    return saved;
+  let updated = false;
+  const reviews = saved.reviews.map((row, i) => {
+    const replacement = incoming.reviews?.[i];
+    if (
+      row.verified ||
+      !major(row) ||
+      !replacement?.verified ||
+      saved.moves[i].color !== saved.side
+    )
+      return row;
+    updated = true;
+    return replacement;
+  });
+  return updated ? { ...saved, reviews } : saved;
+}
+export async function saveGames(games: Game[], existingOnly = false) {
   const unique = [...new Map(games.map((game) => [game.id, game])).values()];
   return db.transaction("rw", db.games, db.puzzles, async () => {
     const existing = await db.games.bulkGet(unique.map((g) => g.id));
-    const fresh = unique.filter((_, i) => !existing[i]);
+    const fresh = existingOnly ? [] : unique.filter((_, i) => !existing[i]);
     const enriched: Game[] = [];
     unique.forEach((game, i) => {
-      const previous = existing[i];
-      if (!previous) return;
+      const original = existing[i];
+      if (!original) return;
+      const previous = mergeVerified(original, game);
       if (
         game.moves.some(
           (m, j) =>
@@ -123,6 +169,7 @@ export async function saveGames(games: Game[]) {
         enriched.push(withClocks(previous, game));
       } else if (previous.result === "*" && game.result !== "*")
         enriched.push({ ...previous, result: game.result });
+      else if (previous !== original) enriched.push(withClocks(previous, game));
     });
     await db.games.bulkPut(enriched);
     await db.games.bulkAdd(fresh);
@@ -197,14 +244,27 @@ export function pauseQueue() {
 }
 export async function seed() {
   try {
-    if (!localStorage.getItem("folder-loaded")) {
+    const loaded = !!localStorage.getItem("folder-loaded");
+    if (!loaded || !localStorage.getItem("folder-puzzles-v2")) {
       const response = await fetch("/api/folder");
       if (
         response.ok &&
         response.headers.get("content-type")?.includes("json")
       ) {
         const games: Game[] = await response.json();
-        await saveGames(games);
+        await saveGames(games, loaded);
+        if (
+          games.length &&
+          games.every(
+            (g) =>
+              g.reviews &&
+              g.reviews.every(
+                (r, i) =>
+                  g.moves[i].color !== g.side || !major(r) || r.verified,
+              ),
+          )
+        )
+          localStorage.setItem("folder-puzzles-v2", "yes");
         if (games.length) {
           const first = games[0];
           if (!usePrefs.getState().name)

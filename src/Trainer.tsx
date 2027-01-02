@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { LevelPicker, levels } from "./LevelPicker";
-import { MoveFeedback } from "./MoveFeedback";
+import { MoveFeedback, compareMoves, type Comparison } from "./MoveFeedback";
+import { browserEngine } from "./engine";
 import {
   Link,
   useParams,
@@ -16,6 +17,7 @@ import {
   Eye,
 } from "lucide-react";
 import { Chess, type Move } from "chess.js";
+import { GameExplorer } from "./Explore";
 import { Board, playSound } from "./Board";
 import { db, schedule, useGames, usePuzzles, useJobs, usePrefs } from "./store";
 import {
@@ -50,6 +52,8 @@ function Solve({
   const [step, advance] = useState(0);
   const [assisted, markAssisted] = useState(false);
   const [alternative, compare] = useState<Move>();
+  const [comparison, setComparison] = useState<Comparison>();
+  const [explore, open] = useState(false);
   const { index } = p;
   const r = g.reviews![index];
   const complete = !!solved || result === "revealed";
@@ -61,10 +65,22 @@ function Solve({
   const previous = line[step - 1];
   const fen = target.before;
   const navigate = useNavigate();
+  if (explore)
+    return (
+      <GameExplorer
+        game={g}
+        index={index}
+        close={() => open(false)}
+        prediction={
+          alternative ? [...r.line.slice(0, step), alternative.san] : []
+        }
+      />
+    );
   async function answer(m?: Move) {
     if (busy || complete) return;
     notify("");
     compare(undefined);
+    setComparison(undefined);
     const correct = m?.lan === target.lan;
     if (correct && line[step + 1]) {
       playSound(!!m.captured);
@@ -75,6 +91,25 @@ function Solve({
     }
     lock(true);
     try {
+      if (m && !correct) {
+        const engine = browserEngine();
+        try {
+          const assessment = await compareMoves(engine, m, target);
+          setComparison(assessment);
+          if (assessment.close) {
+            compare(m);
+            notify(
+              "No streak penalty. This drill still asks for the saved move.",
+            );
+            return;
+          }
+        } catch {
+          notify("Could not compare moves. Your streak is unchanged.");
+          return;
+        } finally {
+          engine.close();
+        }
+      }
       await db.transaction("rw", db.puzzles, async () => {
         const current = await db.puzzles.get(p.id);
         if (!current) throw Error();
@@ -131,6 +166,7 @@ function Solve({
           </div>
           <p>
             vs {opponent(g)} · {g.date.slice(0, 10)} · {r.phase}
+            {r.verified && " · Rechecked"}
           </p>
           {!complete ? (
             <>
@@ -140,12 +176,20 @@ function Solve({
               </p>
               <p>
                 {previous
-                  ? "Stockfish replied " +
+                  ? "One possible reply is " +
                     previous.san +
                     ". Find the continuation."
-                  : "Find Stockfish’s top move."}
+                  : "Find the move saved in the game analysis."}
               </p>
-              {alternative && <MoveFeedback key={attempt} move={alternative} />}
+              {alternative && (
+                <MoveFeedback
+                  key={alternative.lan}
+                  move={alternative}
+                  expected={target}
+                  comparison={comparison}
+                />
+              )}
+              {busy && <small role="status">Checking your move…</small>}
               <button
                 disabled={hint || busy}
                 onClick={() => {
@@ -178,7 +222,7 @@ function Solve({
                   </span>
                 ))}
               </div>
-              <p>Best line · {r.line.join(" ")}</p>
+              <p>One possible line · {r.line.join(" ")}</p>
               {!!r.reply?.length && (
                 <p>After your move · {r.reply.join(" ")}</p>
               )}
@@ -218,6 +262,18 @@ function Solve({
               </Link>
             </>
           )}
+          <button
+            disabled={busy}
+            onClick={() => {
+              if (!complete) markAssisted(true);
+              open(true);
+            }}
+          >
+            Explore both sides
+          </button>
+          {!complete && (
+            <small>Exploring counts as a hint for this attempt.</small>
+          )}
           {error && <p>{error}</p>}
         </section>
       </div>
@@ -226,7 +282,7 @@ function Solve({
 }
 export default function Trainer() {
   const games = useGames();
-  const puzzles = usePuzzles();
+  const puzzles = usePuzzles(games);
   const loading = useJobs((s) => s.loading);
   const { id } = useParams();
   const [params] = useSearchParams();
@@ -352,7 +408,9 @@ export default function Trainer() {
           </select>
         ))}
       </div>
-      <h2>{filtered.length} puzzles</h2>
+      <h2>
+        {filtered.length} {filtered.length === 1 ? "puzzle" : "puzzles"}
+      </h2>
       {!filtered.length && (
         <p>
           No matching lines. Change the difficulty or filters to see more

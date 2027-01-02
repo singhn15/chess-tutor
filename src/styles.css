@@ -1267,3 +1267,60 @@ input[type="checkbox"] {
     padding: 10px;
   }
 }
+details summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+details[open] summary {
+  margin-bottom: 12px;
+}
+.metricRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, minmax(64px, 22%));
+  gap: 8px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.metricRow > :not(:first-child) {
+  text-align: right;
+}
+.metricRow + .metricRow {
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+}
+.principle,
+.suggestion {
+  background: var(--tint);
+  border-radius: 10px;
+  padding: 14px;
+  color: var(--text);
+}
+.suggestion p,
+.suggestion small {
+  color: var(--text);
+}
+.topicRow strong {
+  font-size: 15px;
+}
+.topicRow p {
+  margin: 4px 0;
+}
+.exampleRow small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.exampleRow {
+  flex-wrap: wrap;
+}
+.explore .row button {
+  padding-inline: 10px;
+}
+@media (max-width: 480px) {
+  .explore .row button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .explore .row {
+    gap: 6px;
+  }
+}
